@@ -17,10 +17,10 @@
     justify-content: center;
     text-align: center;
     h1 {
-      font-size: 3rem; /* Titolo principale */
+      font-size: 2rem; /* Titolo principale */
     }
     h2 {
-      font-size: 2rem; /* Titolo più piccolo */
+      font-size: 1rem; /* Titolo più piccolo */
     }
     p {
       font-size: 1rem; /* Testo normale */
@@ -35,9 +35,13 @@
     <h2 id="frase"></h2>
 <script>
   const frasi = [
-    "Frase numero uno",
-    "Frase numero due",
-    "Frase numero tre"
+    "Aut viam inveniam aut faciam",
+    "In libras libertas",
+    "The cage is open.\nYou can walk out anytime you want",
+    "What you see in others exists in you",
+    "Dica pur chi mal dir vuole,\nnoi faremo e voi direte",
+    "Ho compreso, infine, \nche nel bel mezzo\ndell'inverno\nvi era in me\nun'invincibile estate",
+    "Un vero viaggio\nnon è cercare\nnuove terre\nma avere\nnuovi occhi"
   ];
   document.getElementById("frase").textContent =
     frasi[Math.floor(Math.random() * frasi.length)];
