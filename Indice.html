@@ -16,6 +16,16 @@
 
   <body>
     <header>Prova Header</header>
+    <p id="frase"></p>
+<script>
+  const frasi = [
+    "Frase numero uno",
+    "Frase numero due",
+    "Frase numero tre"
+  ];
+  document.getElementById("frase").textContent =
+    frasi[Math.floor(Math.random() * frasi.length)];
+</script>
     <main>Prova main</main>
     <footer>Prova footer</footer>
   </body>
