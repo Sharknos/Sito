@@ -40,38 +40,22 @@
    <h1>Sito di Lucio</h1>
     <h2 id="frase"></h2>
 <script>
-  const frasi = [
-    "Aut viam inveniam aut faciam",
-    "In libras libertas",
-    "The cage is open. You can walk out anytime you want.",
-    "What you see in others exists in you",
-    "Dica pur chi mal dir vuole, noi faremo e voi direte.",
-    "Ho compreso, infine, che nel bel mezzo dell'inverno vi era in me un'invincibile estate",
-    "Un vero viaggio non è cercare nuove terre ma avere nuovi occhi.",
-    "Temono l'amore perché crea un mondo che non possono controllare",
-    "Se niente ci salva dalla morte, che almeno l'amore ci salvi dalla vita",
-    "Forse l'amore, a volte, si poteva riassumere in questo modo: il desiderio di raccontare le cose soltanto ad una persona",
-    "Di fronte al mare la felicità è un'idea semplice.",
-    "Il mio cuore è stanco, ho nostalgia del mare.",
-    "Puoi facilmente tornare nel passato, ma non ci è rimasto nessuno",
-    "Colui che non ha imparato a dire <<Lei e nessun'altra>>, sa forse cos'è l'amore?",
-    "Casa è dove gli alberi sembrano normali",
-    "Ho scalato la collina Ammazzamotori",
-    "What happen in your head also happen",
-    "Ciò che deve fare luce prima deve sopportare di bruciare",
-    "Noli vinci a malo sed vince in bono malum",
-    "Ho un'idea assolutamente primordiale dell'amore: o è assoluto o è niente",
-    "73038",
-    "The Bazaar is a crazy place",
-    "Ordina Box Nauctis",
-    "L'ultimo dei Pilopari",
-    "Residenza alla Torre Della Verga, al servizio del Cavalier Bialetti",
-    "Ho voglia di giocare a D&D"
-  ];
-  document.getElementById("frase").textContent =
-    frasi[Math.floor(Math.random() * frasi.length)];
-</script> 
-    <p>Testo normale della pagina.</p>
+  fetch("frasi.txt")
+    .then(response => {
+      if (!response.ok) throw new Error("File frasi.txt non trovato");
+      return response.text();
+    })
+    .then(testo => {
+      const frasi = testo
+        .split(/\r?\n/)
+        .map(frase => frase.trim())
+        .filter(frase => frase !== "");
+
+      document.getElementById("frase").textContent =
+        frasi[Math.floor(Math.random() * frasi.length)];
+    })
+    .catch(errore => console.error(errore));
+</script>    <p>Testo normale della pagina.</p>
     <img src="immagine.jpeg" alt="L'immagine non ha caricato">
   </body>
 </html>
